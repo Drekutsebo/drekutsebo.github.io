@@ -1,4 +1,4 @@
-name = "fpv-competition-api"
+name = "drekutsebo-github-io"
 main = "src/index.ts"
 compatibility_date = "2026-12-02"
 
@@ -9,6 +9,8 @@ database_id = "ec1f962d-8e00-46d9-93c7-dad7222fe33d"
 migrations_dir = "migrations"
 
 [vars]
-ALLOWED_ORIGIN = "http://localhost:5173"
+GH_BRANCH = "main"
+GH_DATA_PATH = "data.json"
+ALLOWED_ORIGIN = "https://drekutsebo.github.io"
 TOKEN_TTL_SECONDS = "43200"
 TEST_DURATION_SECONDS = "300"

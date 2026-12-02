@@ -19,6 +19,8 @@ export const api = {
   questions(){return request<Question[]>("/api/questions");},
   attendance(participantId:number,attended:boolean){return request("/api/attendance",{method:"POST",body:JSON.stringify({participantId,attended})});},
   score(path:"simulator"|"flights",participantId:number,gates:number){return request(`/api/scores/${path}`,{method:"POST",body:JSON.stringify({participantId,gates})});},
+  createParticipant(fullName:string,groupName:string){return request<{id:number;fullName:string;groupName:string|null}>("/api/admin/participants",{method:"POST",body:JSON.stringify({fullName,groupName})});},
+  updateParticipant(id:number,fullName:string,groupName:string){return request<{ok:boolean}>(`/api/admin/participants/${id}`,{method:"PUT",body:JSON.stringify({fullName,groupName})});},
   importParticipants(participants:{fullName:string;groupName?:string}[]){return request<{imported:number}>("/api/admin/participants/import",{method:"POST",body:JSON.stringify({participants})});},
   startTest(participantId:number){return request<TestSession>("/api/tests/start",{method:"POST",body:JSON.stringify({participantId})});},
   submitTest(sessionId:string,answers:Record<string,number>){return request<{score:number;total:number;timedOut:boolean}>("/api/tests/submit",{method:"POST",body:JSON.stringify({sessionId,answers})});}
